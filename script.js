@@ -1,11 +1,9 @@
-// mis site - nav + scroll stuff
 var siteHead = document.getElementById("siteHead");
 var menuBtn = document.getElementById("menuBtn");
 var mainMenu = document.getElementById("mainMenu");
 var menuLinks = document.querySelectorAll(".menu-a");
 var msgForm = document.getElementById("msgForm");
 var pageBlocks = document.querySelectorAll("section[id]");
-var fadeEls = document.querySelectorAll(".fade-in");
 
 function headShadow() {
   if (window.scrollY > 20) {
@@ -16,19 +14,24 @@ function headShadow() {
   pickActiveLink();
 }
 
-menuBtn.addEventListener("click", function () {
+menuBtn.onclick = function () {
   var open = menuBtn.getAttribute("aria-expanded") === "true";
   menuBtn.setAttribute("aria-expanded", open ? "false" : "true");
-  mainMenu.classList.toggle("open");
-  document.body.style.overflow = open ? "" : "hidden";
-});
+  if (open) {
+    mainMenu.classList.remove("open");
+    document.body.style.overflow = "";
+  } else {
+    mainMenu.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+};
 
 for (var i = 0; i < menuLinks.length; i++) {
-  menuLinks[i].addEventListener("click", function () {
+  menuLinks[i].onclick = function () {
     menuBtn.setAttribute("aria-expanded", "false");
     mainMenu.classList.remove("open");
     document.body.style.overflow = "";
-  });
+  };
 }
 
 function pickActiveLink() {
@@ -47,40 +50,20 @@ function pickActiveLink() {
   }
 }
 
-var obs = new IntersectionObserver(
-  function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) {
-        e.target.classList.add("show");
-        obs.unobserve(e.target);
-      }
-    });
-  },
-  { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-);
-
-fadeEls.forEach(function (el) {
-  obs.observe(el);
-});
-
 if (msgForm) {
-  msgForm.addEventListener("submit", function (ev) {
+  msgForm.onsubmit = function (ev) {
     ev.preventDefault();
-    window.open(
-      "https://themis.in/index.cfm?pageid=8",
-      "_blank",
-      "noopener,noreferrer"
-    );
-  });
+    window.open("https://themis.in/index.cfm?pageid=8", "_blank");
+  };
 }
 
-window.addEventListener("resize", function () {
+window.onresize = function () {
   if (window.innerWidth > 768) {
     menuBtn.setAttribute("aria-expanded", "false");
     mainMenu.classList.remove("open");
     document.body.style.overflow = "";
   }
-});
+};
 
-window.addEventListener("scroll", headShadow, { passive: true });
+window.onscroll = headShadow;
 headShadow();
